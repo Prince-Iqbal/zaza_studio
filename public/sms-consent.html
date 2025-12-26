@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaza Studio SMS Opt-In Consent</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #667eea;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #1a202c;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input[type="tel"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .consent-box {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .consent-text {
+            color: #2d3748;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .consent-text strong {
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            color: #2d3748;
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #5568d3;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        button:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: #48bb78;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        .error-message {
+            display: none;
+            background: #f56565;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .brand-name {
+                font-size: 28px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="brand-name">Zaza Studio</div>
+        </div>
+
+        <h1>SMS Opt-In Consent</h1>
+        <p class="subtitle">Subscribe to receive text messages from Zaza Studio</p>
+
+        <form id="consentForm">
+            <div class="form-group">
+                <label for="phone">Mobile Phone Number *</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="(555) 123-4567"
+                    required
+                    pattern="[0-9\s\(\)\-\+]+"
+                    title="Please enter a valid phone number"
+                >
+            </div>
+
+            <div class="consent-box">
+                <div class="consent-text">
+                    <p style="margin-bottom: 12px;">
+                        By checking the box below, you expressly consent to receive SMS text messages from <strong>Zaza Studio</strong>
+                        at the phone number provided above.
+                    </p>
+
+                    <p style="margin-bottom: 12px;">
+                        <strong>Message Purpose:</strong> Customer support, service updates, payment links, and website links.
+                    </p>
+
+                    <p style="margin-bottom: 12px;">
+                        <strong>Message Frequency:</strong> Message frequency varies based on your account activity and service needs.
+                    </p>
+
+                    <p style="margin-bottom: 12px;">
+                        <strong>Carrier Disclosure:</strong> Message and data rates may apply. Your mobile carrier's messaging and data rates may apply to each message sent or received in connection with this service.
+                    </p>
+
+                    <p style="margin-bottom: 12px;">
+                        <strong>Opt-Out:</strong> You may opt out at any time by replying <strong>STOP</strong> to any message.
+                        After texting STOP, you will receive one additional message confirming your opt-out.
+                    </p>
+
+                    <p>
+                        <strong>Help:</strong> For help or more information, reply <strong>HELP</strong> to any message or contact our support team.
+                    </p>
+                </div>
+            </div>
+
+            <div class="checkbox-wrapper">
+                <input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    required
+                >
+                <label for="consent" class="checkbox-label">
+                    I agree to receive SMS text messages from Zaza Studio and acknowledge that I have read and understood the terms above.
+                    I understand that consent is not a condition of purchase.
+                </label>
+            </div>
+
+            <button type="submit" id="submitBtn">Submit Consent</button>
+
+            <div class="links">
+                <a href="/privacy-policy" target="_blank">Privacy Policy</a>
+                <span style="color: #cbd5e0;">|</span>
+                <a href="/terms-of-service" target="_blank">Terms of Service</a>
+            </div>
+        </form>
+
+        <div id="successMessage" class="success-message">
+            Thank you! Your SMS opt-in consent has been recorded.
+        </div>
+
+        <div id="errorMessage" class="error-message">
+            Please fill in all required fields and check the consent box.
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('consentForm');
+        const phoneInput = document.getElementById('phone');
+        const consentCheckbox = document.getElementById('consent');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Validate form inputs and enable/disable submit button
+        function validateForm() {
+            const phoneValid = phoneInput.value.trim() !== '' && phoneInput.validity.valid;
+            const consentChecked = consentCheckbox.checked;
+            submitBtn.disabled = !(phoneValid && consentChecked);
+        }
+
+        // Listen for input changes
+        phoneInput.addEventListener('input', validateForm);
+        consentCheckbox.addEventListener('change', validateForm);
+
+        // Format phone number as user types (optional enhancement)
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 0) {
+                if (value.length <= 3) {
+                    e.target.value = `(${value}`;
+                } else if (value.length <= 6) {
+                    e.target.value = `(${value.slice(0, 3)}) ${value.slice(3)}`;
+                } else {
+                    e.target.value = `(${value.slice(0, 3)}) ${value.slice(3, 6)}-${value.slice(6, 10)}`;
+                }
+            }
+        });
+
+        // Handle form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            const phoneValue = phoneInput.value.trim();
+            const consentValue = consentCheckbox.checked;
+
+            if (!phoneValue || !consentValue) {
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Log consent (in production, this would send to your backend)
+            console.log('SMS Consent Submitted:', {
+                phone: phoneValue,
+                consent: consentValue,
+                timestamp: new Date().toISOString(),
+                brand: 'Zaza Studio'
+            });
+
+            // Show success message
+            successMessage.style.display = 'block';
+            form.style.display = 'none';
+
+            // Optional: Send to backend
+            // fetch('/api/sms-consent', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({
+            //         phone: phoneValue,
+            //         consent: consentValue,
+            //         timestamp: new Date().toISOString()
+            //     })
+            // });
+        });
+
+        // Initial validation
+        validateForm();
+    </script>
+</body>
+</html>
